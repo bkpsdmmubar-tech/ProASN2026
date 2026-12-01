@@ -33,20 +33,19 @@
   const $ = id => document.getElementById(id);
   let data = null;
   const load = fetch('data.json').then(r => r.json()).then(d => (data = d));
-  const esc = s => s.replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const CFG = window.PROASN_CONFIG || {};
   const MAPS = { 'UPT BKN Kendari': 'https://maps.app.goo.gl/VQrfmdmewpriYPEz7' };
   const msg = (t, h) => `<div class="note"><strong>${t}</strong><p>${h}</p></div>`;
 
   function ticket(p) {
     let tgl = 'Belum Tersedia', sesi = '', jam = '';
-    // Tampilkan jadwal untuk peserta tahap mana pun jika memang sudah tercantum di data.
     if (p.j) {
       const [d, s = ''] = p.j.split(' - '); tgl = d;
       const m = s.match(/^(Sesi \d)\s*\((.*)\)$/); sesi = m ? m[1] : s; jam = m ? m[2] : '';
     }
     const ready = tgl !== 'Belum Tersedia';
-    const absen = ready && CFG.absenUrl ? `<div class="absen"><h3>Check-in kehadiran</h3>
+    const absen = p.t === '1' && ready && CFG.absenUrl ? `<div class="absen"><h3>Check-in kehadiran</h3>
       <p>Lakukan di lokasi tes pada tanggal dan sesi Anda (dibuka 60 menit sebelum hingga 60 menit setelah sesi dimulai). Izinkan akses lokasi saat diminta.</p>
       <button type="button" id="btnAbsen">Check-in sekarang</button><div id="absenHasil" aria-live="polite"></div></div>` : '';
     const wa = p.w ? `<div class="wa"><h3>Grup WhatsApp Peserta Tahap ${esc(p.t)}</h3><p>Bergabunglah ke grup untuk informasi dan pengumuman selama pelaksanaan tes.</p><a class="wabtn" href="${esc(p.w)}" target="_blank" rel="noopener">Gabung Grup WhatsApp ↗</a></div>` : '';

@@ -44,3 +44,7 @@ Peserta Tahap 1 melihat tombol "Gabung Grup WhatsApp"; Tahap 2 tidak melihatnya.
 Untuk Tahap 2 yang sudah punya jadwal, tambahkan link grup kedua sebagai argumen ke-4:
 
     python3 build_data.py file.xlsx data.json "LINK_TAHAP_1" "LINK_TAHAP_2"
+
+Tahap 3 memakai link grup ketiga sebagai argumen ke-5:
+
+    python3 build_data.py file.xlsx data.json "LINK_T1" "LINK_T2" "LINK_T3"
